@@ -15318,3 +15318,302 @@ blockquote {
   border: 1px solid rgba(30, 33, 29, 0.08) !important;
   box-shadow: 0 2px 8px rgba(30, 33, 29, 0.03) !important;
 }
+
+
+/* -------------------------------------------------------------
+   APPLICATION PAGE & SLIDER MOBILE REFINEMENTS
+------------------------------------------------------------- */
+
+/* Slider container responsive height */
+.application-slider-refined {
+  height: 460px;
+}
+
+@media (max-width: 768px) {
+  .application-slider-refined {
+    height: clamp(260px, 42vh, 340px) !important;
+  }
+}
+
+/* Hide floating center arrows on mobile - rely on sleek touch swipe */
+@media (max-width: 768px) {
+  .application-slider-nav-arrows,
+  .application-slider-arrow {
+    display: none !important;
+  }
+}
+
+/* Application slider dot pills - strictly prevent user-agent button stretching into vertical bars */
+.application-slider-dots-container {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  flex-shrink: 0 !important;
+}
+
+.application-slider-dot-btn {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  display: block !important;
+  height: 4px !important;
+  min-height: 4px !important;
+  max-height: 4px !important;
+  border-radius: 999px !important;
+  border: none !important;
+  outline: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  line-height: 0 !important;
+  font-size: 0 !important;
+  flex-shrink: 0 !important;
+  cursor: pointer !important;
+  position: relative !important;
+  box-sizing: border-box !important;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4) !important;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), background 0.25s ease !important;
+}
+
+/* Transparent touch expander for tap usability without expanding visual dot height */
+.application-slider-dot-btn::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  left: -4px;
+  right: -4px;
+}
+
+.application-slider-dot-btn.active {
+  width: 22px !important;
+  min-width: 22px !important;
+  max-width: 22px !important;
+  background: #ffffff !important;
+}
+
+.application-slider-dot-btn:not(.active) {
+  width: 6px !important;
+  min-width: 6px !important;
+  max-width: 6px !important;
+  background: rgba(255, 255, 255, 0.45) !important;
+}
+
+/* -------------------------------------------------------------
+   SPECIMEN MODAL RESPONSIVE REFINEMENT (Full mobile fix)
+------------------------------------------------------------- */
+.specimen-modal-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 9999 !important;
+  background: rgba(23, 26, 23, 0.88) !important;
+  backdrop-filter: blur(16px) !important;
+  -webkit-backdrop-filter: blur(16px) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px !important;
+  box-sizing: border-box !important;
+}
+
+.specimen-modal-grid {
+  max-width: 960px !important;
+  width: 100% !important;
+  max-height: 90vh !important;
+  overflow-y: auto !important;
+  background: #eeece6 !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4) !important;
+  display: grid !important;
+  grid-template-columns: 1.2fr 1fr !important;
+  border-radius: 6px !important;
+}
+
+.specimen-modal-image-col {
+  position: relative !important;
+  min-height: 420px !important;
+  width: 100% !important;
+}
+
+.specimen-modal-tag {
+  position: absolute !important;
+  top: 14px !important;
+  left: 14px !important;
+  background: rgba(23, 26, 23, 0.9) !important;
+  color: #ffffff !important;
+  padding: 6px 12px !important;
+  font-size: 10px !important;
+  font-family: 'Urbanist', sans-serif !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  border-radius: 3px !important;
+  z-index: 2 !important;
+}
+
+.specimen-modal-info-col {
+  padding: 36px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  box-sizing: border-box !important;
+}
+
+.specimen-modal-header {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  margin-bottom: 14px !important;
+}
+
+.specimen-modal-eyebrow {
+  font-size: 11px !important;
+  font-family: 'Urbanist', sans-serif !important;
+  color: var(--muted) !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+}
+
+.specimen-modal-close-btn {
+  border: none !important;
+  background: rgba(30, 33, 29, 0.08) !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  display: grid !important;
+  place-items: center !important;
+  font-size: 15px !important;
+  cursor: pointer !important;
+  color: var(--ink) !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  transition: all 0.2s ease !important;
+}
+
+.specimen-modal-close-btn:hover {
+  background: var(--ink) !important;
+  color: #ffffff !important;
+}
+
+.specimen-modal-title {
+  font-size: 28px !important;
+  line-height: 1.15 !important;
+  letter-spacing: -0.03em !important;
+  margin: 0 0 14px !important;
+  color: var(--ink) !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+
+.specimen-modal-desc {
+  font-size: 14px !important;
+  line-height: 1.65 !important;
+  color: #4a5249 !important;
+  margin: 0 0 22px !important;
+}
+
+.specimen-tech-table {
+  border-top: 1px solid var(--line) !important;
+  border-bottom: 1px solid var(--line) !important;
+  padding: 14px 0 !important;
+  margin-bottom: 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+}
+
+.specimen-tech-row {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: baseline !important;
+  gap: 12px !important;
+  font-size: 12px !important;
+}
+
+.specimen-tech-label {
+  font-family: 'Urbanist', sans-serif !important;
+  color: var(--muted) !important;
+  text-transform: uppercase !important;
+  font-size: 11px !important;
+  letter-spacing: 0.05em !important;
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+}
+
+.specimen-tech-value {
+  color: var(--ink) !important;
+  text-align: right !important;
+  font-size: 12px !important;
+  word-break: normal !important;
+}
+
+.specimen-modal-actions {
+  display: flex !important;
+  gap: 12px !important;
+  flex-wrap: wrap !important;
+}
+
+/* Mobile responsive layout for Specimen Modal */
+@media (max-width: 768px) {
+  .specimen-modal-backdrop {
+    padding: 14px !important;
+  }
+
+  .specimen-modal-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    max-height: 92vh !important;
+    border-radius: 12px !important;
+  }
+
+  .specimen-modal-image-col {
+    min-height: 220px !important;
+    height: 230px !important;
+    flex-shrink: 0 !important;
+    border-radius: 12px 12px 0 0 !important;
+    overflow: hidden !important;
+  }
+
+  .specimen-modal-info-col {
+    padding: 22px 18px !important;
+    gap: 18px !important;
+  }
+
+  .specimen-modal-title {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 520px) {
+  .specimen-tech-row {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 2px !important;
+    padding-bottom: 8px !important;
+    border-bottom: 1px solid rgba(30, 33, 29, 0.06) !important;
+  }
+
+  .specimen-tech-row:last-child {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+
+  .specimen-tech-value {
+    text-align: left !important;
+    font-size: 13px !important;
+  }
+
+  .specimen-modal-actions {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  .specimen-modal-actions button,
+  .specimen-modal-actions a {
+    width: 100% !important;
+    text-align: center !important;
+    justify-content: center !important;
+  }
+
+  .application-materials-grid {
+    grid-template-columns: 1fr !important;
+    gap: 20px !important;
+  }
+}

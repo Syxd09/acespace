@@ -117,9 +117,10 @@ export default function ApplicationSlider({
         );
       })}
 
-      {/* Discreet Navigation Arrows */}
+      {/* Discreet Navigation Arrows - Desktop only, hidden on mobile for clean touch swipe */}
       {total > 1 && (
         <div
+          className="application-slider-nav-arrows"
           style={{
             position: 'absolute',
             top: '50%',
@@ -134,6 +135,7 @@ export default function ApplicationSlider({
         >
           <button
             type="button"
+            className="application-slider-arrow"
             onClick={(e) => {
               e.stopPropagation();
               prevSlide();
@@ -171,6 +173,7 @@ export default function ApplicationSlider({
 
           <button
             type="button"
+            className="application-slider-arrow"
             onClick={(e) => {
               e.stopPropagation();
               nextSlide();
@@ -242,32 +245,52 @@ export default function ApplicationSlider({
 
         {total > 1 && (
           <div
+            className="application-slider-dots-container"
             style={{
               display: 'flex',
               alignItems: 'center',
               gap: '6px',
               pointerEvents: 'auto',
               flexShrink: 0,
+              padding: '4px 0',
             }}
           >
-            {images.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                onClick={() => setCurrentIndex(i)}
-                aria-label={`Go to photo ${i + 1}`}
-                style={{
-                  width: i === currentIndex ? '18px' : '6px',
-                  height: '4px',
-                  borderRadius: '100px',
-                  border: 'none',
-                  background: i === currentIndex ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
-                  cursor: 'pointer',
-                  padding: 0,
-                  transition: 'all 0.25s ease',
-                }}
-              />
-            ))}
+            {images.map((_, i) => {
+              const isActive = i === currentIndex;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={`application-slider-dot-btn ${isActive ? 'active' : ''}`}
+                  onClick={() => setCurrentIndex(i)}
+                  aria-label={`Go to photo ${i + 1}`}
+                  style={{
+                    WebkitAppearance: 'none',
+                    appearance: 'none',
+                    display: 'block',
+                    width: isActive ? '22px' : '7px',
+                    minWidth: isActive ? '22px' : '7px',
+                    maxWidth: isActive ? '22px' : '7px',
+                    height: '4px',
+                    minHeight: '4px',
+                    maxHeight: '4px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    outline: 'none',
+                    background: isActive ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
+                    cursor: 'pointer',
+                    padding: 0,
+                    margin: 0,
+                    lineHeight: 0,
+                    fontSize: 0,
+                    flexShrink: 0,
+                    boxSizing: 'border-box',
+                    boxShadow: '0 1px 3px rgba(0, 0, 0, 0.4)',
+                    transition: 'all 0.25s cubic-bezier(0.16, 1, 0.3, 1)',
+                  }}
+                />
+              );
+            })}
           </div>
         )}
       </div>

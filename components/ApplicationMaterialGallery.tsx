@@ -187,9 +187,10 @@ export default function ApplicationMaterialGallery({
 
       {/* Material Gallery Grid */}
       <div
+        className="application-materials-grid"
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fill, minmax(320px, 1fr))',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
           gap: '30px',
         }}
       >
@@ -490,40 +491,21 @@ export default function ApplicationMaterialGallery({
       {/* Lightbox / High-Definition Specimen Modal */}
       {inspectingMaterial && (
         <div
-          style={{
-            position: 'fixed',
-            inset: 0,
-            zIndex: 9999,
-            background: 'rgba(23, 26, 23, 0.85)',
-            backdropFilter: 'blur(16px)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '24px',
-          }}
+          className="specimen-modal-backdrop"
           onClick={() => setInspectingMaterial(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${inspectingMaterial.name} Inspection Specimen`}
         >
           <div
-            style={{
-              maxWidth: '960px',
-              width: '100%',
-              maxHeight: '90vh',
-              overflowY: 'auto',
-              background: '#eeece6',
-              border: '1px solid var(--line)',
-              boxShadow: '0 30px 80px rgba(0, 0, 0, 0.4)',
-              display: 'grid',
-              gridTemplateColumns: '1.2fr 1fr',
-            }}
-            onClick={(e) => e.stopPropagation()}
             className="specimen-modal-grid"
+            onClick={(e) => e.stopPropagation()}
           >
-            {/* Left: Huge High-Res Material Texture */}
+            {/* High-Res Material Texture Specimen */}
             <div
+              className="specimen-modal-image-col"
               style={{
-                position: 'relative',
-                minHeight: '420px',
-                background: inspectingMaterial.hexColor || '#dcd7cd',
+                backgroundColor: inspectingMaterial.hexColor || '#dcd7cd',
               }}
             >
               {(() => {
@@ -533,6 +515,7 @@ export default function ApplicationMaterialGallery({
                     src={inspectPhoto}
                     alt={inspectingMaterial.name}
                     fill
+                    sizes="(max-width: 768px) 100vw, 55vw"
                     style={{ objectFit: 'cover' }}
                     priority
                   />
@@ -546,123 +529,63 @@ export default function ApplicationMaterialGallery({
                   />
                 );
               })()}
-              <div
-                style={{
-                  position: 'absolute',
-                  top: '16px',
-                  left: '16px',
-                  background: 'rgba(23, 26, 23, 0.9)',
-                  color: '#fff',
-                  padding: '6px 14px',
-                  fontSize: '10px',
-                  fontFamily: 'Urbanist, sans-serif',
-                  letterSpacing: '0.08em',
-                  textTransform: 'uppercase',
-                }}
-              >
+              <div className="specimen-modal-tag">
                 1:1 Architectural Macro Specimen
               </div>
             </div>
 
-            {/* Right: Technical Spec Breakdown */}
-            <div
-              style={{
-                padding: '36px',
-                display: 'flex',
-                flexDirection: 'column',
-                justifyContent: 'space-between',
-              }}
-            >
+            {/* Technical Spec Breakdown */}
+            <div className="specimen-modal-info-col">
               <div>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
-                    marginBottom: '14px',
-                  }}
-                >
-                  <span
-                    style={{
-                      fontSize: '11px',
-                      fontFamily: 'Urbanist, sans-serif',
-                      color: 'var(--muted)',
-                      textTransform: 'uppercase',
-                      letterSpacing: '0.08em',
-                    }}
-                  >
+                <div className="specimen-modal-header">
+                  <span className="specimen-modal-eyebrow">
                     {inspectingMaterial.collection} / {inspectingMaterial.code}
                   </span>
                   <button
                     type="button"
                     onClick={() => setInspectingMaterial(null)}
-                    style={{
-                      border: 'none',
-                      background: 'transparent',
-                      fontSize: '18px',
-                      cursor: 'pointer',
-                      color: 'var(--ink)',
-                      padding: '4px 8px',
-                    }}
+                    className="specimen-modal-close-btn"
                     aria-label="Close modal"
                   >
                     ✕
                   </button>
                 </div>
 
-                <h3
-                  style={{
-                    fontSize: '28px',
-                    lineHeight: 1.1,
-                    letterSpacing: '-0.03em',
-                    margin: '0 0 16px',
-                    color: 'var(--ink)',
-                  }}
-                >
+                <h3 className="specimen-modal-title">
                   {inspectingMaterial.name}
                 </h3>
 
-                <p style={{ fontSize: '14px', lineHeight: 1.65, color: '#4a5249', marginBottom: '24px' }}>
+                <p className="specimen-modal-desc">
                   {inspectingMaterial.description}
                 </p>
 
                 {/* Technical Table */}
-                <div
-                  style={{
-                    borderTop: '1px solid var(--line)',
-                    borderBottom: '1px solid var(--line)',
-                    padding: '16px 0',
-                    marginBottom: '24px',
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: '10px',
-                  }}
-                >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'Urbanist, sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Composition</span>
-                    <strong style={{ color: 'var(--ink)' }}>2/3 Natural ATH Mineral + 1/3 Acrylic</strong>
+                <div className="specimen-tech-table">
+                  <div className="specimen-tech-row">
+                    <span className="specimen-tech-label">Composition</span>
+                    <strong className="specimen-tech-value">2/3 Natural ATH Mineral + 1/3 Acrylic</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'Urbanist, sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Porosity</span>
-                    <strong style={{ color: 'var(--ink)' }}>ASTM D570 &lt; 0.03% (Zero Absorption)</strong>
+                  <div className="specimen-tech-row">
+                    <span className="specimen-tech-label">Porosity</span>
+                    <strong className="specimen-tech-value">ASTM D570 &lt; 0.03% (Zero Absorption)</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'Urbanist, sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Bacterial Defense</span>
-                    <strong style={{ color: 'var(--ink)' }}>ISO 846 Method A &amp; C Rating 0</strong>
+                  <div className="specimen-tech-row">
+                    <span className="specimen-tech-label">Bacterial Defense</span>
+                    <strong className="specimen-tech-value">ISO 846 Method A &amp; C Rating 0</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'Urbanist, sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Fire Rating</span>
-                    <strong style={{ color: 'var(--ink)' }}>{inspectingMaterial.fireRating || 'Class 1 / Class A (ASTM E84)'}</strong>
+                  <div className="specimen-tech-row">
+                    <span className="specimen-tech-label">Fire Rating</span>
+                    <strong className="specimen-tech-value">{inspectingMaterial.fireRating || 'Class 1 / Class A (ASTM E84)'}</strong>
                   </div>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '12px' }}>
-                    <span style={{ fontFamily: 'Urbanist, sans-serif', color: 'var(--muted)', textTransform: 'uppercase' }}>Joint Seam</span>
-                    <strong style={{ color: 'var(--ink)' }}>&lt; 0.08mm Chemical Thermo-Weld</strong>
+                  <div className="specimen-tech-row">
+                    <span className="specimen-tech-label">Joint Seam</span>
+                    <strong className="specimen-tech-value">&lt; 0.08mm Chemical Thermo-Weld</strong>
                   </div>
                 </div>
               </div>
 
               {/* Modal Buttons */}
-              <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap' }}>
+              <div className="specimen-modal-actions">
                 <button
                   type="button"
                   onClick={() => {
