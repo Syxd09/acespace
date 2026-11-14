@@ -269,6 +269,7 @@ export default function ProductImageGallery({
                 type="button"
                 onClick={closeModal}
                 aria-label="Close image viewer"
+                className="gallery-modal-close-btn"
                 style={{
                   background: 'rgba(255, 255, 255, 0.12)',
                   border: '1px solid rgba(255, 255, 255, 0.22)',
@@ -287,7 +288,11 @@ export default function ProductImageGallery({
                   fontFamily: "'Urbanist', -apple-system, sans-serif",
                 }}
               >
-                ✕ Close
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </svg>
+                <span>Close</span>
               </button>
             </div>
           </div>
@@ -308,6 +313,7 @@ export default function ProductImageGallery({
           >
             {/* Left: Large Image Viewport */}
             <div
+              className="gallery-modal-viewport"
               style={{
                 position: 'relative',
                 width: '100%',
@@ -342,11 +348,12 @@ export default function ProductImageGallery({
                 />
               </div>
 
-              {/* Prev Arrow */}
+              {/* Prev Arrow - desktop only, hidden on mobile for swipe */}
               {images.length > 1 && (
                 <button
                   type="button"
                   onClick={prevImage}
+                  className="gallery-modal-arrow gallery-modal-arrow-prev"
                   aria-label="Previous photo"
                   style={{
                     position: 'absolute',
@@ -369,15 +376,18 @@ export default function ProductImageGallery({
                     zIndex: 4,
                   }}
                 >
-                  ←
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
                 </button>
               )}
 
-              {/* Next Arrow */}
+              {/* Next Arrow - desktop only, hidden on mobile for swipe */}
               {images.length > 1 && (
                 <button
                   type="button"
                   onClick={nextImage}
+                  className="gallery-modal-arrow gallery-modal-arrow-next"
                   aria-label="Next photo"
                   style={{
                     position: 'absolute',
@@ -400,7 +410,9 @@ export default function ProductImageGallery({
                     zIndex: 4,
                   }}
                 >
-                  →
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
                 </button>
               )}
             </div>
@@ -533,7 +545,16 @@ export default function ProductImageGallery({
               </div>
 
               {/* Action Buttons */}
-              <div style={{ borderTop: '1px solid rgba(255, 255, 255, 0.1)', paddingTop: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <div
+                className="gallery-modal-actions"
+                style={{
+                  borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+                  paddingTop: '16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: '10px',
+                }}
+              >
                 <Link
                   href={`/contact?product=${encodeURIComponent(productName)}&source=gallery`}
                   style={{

@@ -15471,25 +15471,43 @@ blockquote {
   letter-spacing: 0.08em !important;
 }
 
+/* Perfect circular close button that never distorts into an oval */
 .specimen-modal-close-btn {
-  border: none !important;
-  background: rgba(30, 33, 29, 0.08) !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  border: 1px solid rgba(30, 33, 29, 0.12) !important;
+  background: rgba(30, 33, 29, 0.07) !important;
   width: 32px !important;
   height: 32px !important;
+  min-width: 32px !important;
+  max-width: 32px !important;
+  min-height: 32px !important;
+  max-height: 32px !important;
+  aspect-ratio: 1 / 1 !important;
   border-radius: 50% !important;
-  display: grid !important;
-  place-items: center !important;
-  font-size: 15px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   cursor: pointer !important;
   color: var(--ink) !important;
   padding: 0 !important;
+  margin: 0 !important;
+  line-height: 1 !important;
+  box-sizing: border-box !important;
   flex-shrink: 0 !important;
   transition: all 0.2s ease !important;
+}
+
+.specimen-modal-close-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
 }
 
 .specimen-modal-close-btn:hover {
   background: var(--ink) !important;
   color: #ffffff !important;
+  border-color: var(--ink) !important;
 }
 
 .specimen-modal-title {
@@ -15553,13 +15571,15 @@ blockquote {
 /* Mobile responsive layout for Specimen Modal */
 @media (max-width: 768px) {
   .specimen-modal-backdrop {
-    padding: 14px !important;
+    padding: 12px !important;
   }
 
   .specimen-modal-grid {
     display: flex !important;
     flex-direction: column !important;
-    max-height: 92vh !important;
+    max-height: 90vh !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
     border-radius: 12px !important;
   }
 
@@ -15572,12 +15592,18 @@ blockquote {
   }
 
   .specimen-modal-info-col {
-    padding: 22px 18px !important;
-    gap: 18px !important;
+    padding: 20px 18px 28px !important;
+    gap: 16px !important;
+    overflow: visible !important;
   }
 
   .specimen-modal-title {
     font-size: 24px !important;
+  }
+
+  .specimen-modal-actions {
+    margin-top: 14px !important;
+    padding-bottom: 8px !important;
   }
 }
 
@@ -15617,3 +15643,97 @@ blockquote {
     gap: 20px !important;
   }
 }
+
+/* -------------------------------------------------------------
+   PRODUCT IMAGE GALLERY FULLSCREEN LIGHTBOX (Mobile Fix)
+------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .gallery-modal-overlay {
+    display: block !important;
+    position: fixed !important;
+    inset: 0 !important;
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding: 14px 14px 44px !important;
+    box-sizing: border-box !important;
+    background: rgba(14, 16, 14, 0.96) !important;
+  }
+
+  .gallery-modal-topbar {
+    padding-bottom: 12px !important;
+    margin-bottom: 12px !important;
+  }
+
+  .gallery-modal-stage {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    margin: 8px 0 18px !important;
+    width: 100% !important;
+  }
+
+  .gallery-modal-viewport {
+    width: 100% !important;
+    height: clamp(230px, 36vh, 290px) !important;
+    min-height: 230px !important;
+    max-height: 290px !important;
+    flex-shrink: 0 !important;
+    border-radius: 6px !important;
+    overflow: hidden !important;
+  }
+
+  /* Hide floating arrows on mobile - smooth swipe navigation takes over */
+  .gallery-modal-arrow {
+    display: none !important;
+  }
+
+  .gallery-dossier-panel {
+    width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 20px 18px !important;
+    box-sizing: border-box !important;
+    border-radius: 6px !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+  }
+
+  .gallery-dossier-panel h4 {
+    font-size: 15px !important;
+    line-height: 1.5 !important;
+  }
+
+  .gallery-modal-actions {
+    margin-top: 14px !important;
+  }
+
+  .gallery-thumb-strip {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-top: 18px !important;
+    margin-top: 16px !important;
+    width: 100% !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .gallery-thumb-strip > div {
+    width: 100% !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+    display: flex !important;
+    gap: 10px !important;
+  }
+
+  .gallery-thumb-strip button {
+    width: 72px !important;
+    height: 48px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .gallery-keyboard-hint {
+    display: none !important;
+  }
+}
+
