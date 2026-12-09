@@ -15737,3 +15737,172 @@ blockquote {
   }
 }
 
+
+
+/* -------------------------------------------------------------
+   ARCHITECTURAL CUSTOM CURSOR (Desktop Fine Pointer Only)
+------------------------------------------------------------- */
+.ace-cursor-dot,
+.ace-cursor-ring {
+  display: none;
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 99999;
+  will-change: transform, opacity;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  /* Restore native cursors on form controls, 3D viewports, and iframes */
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select,
+  body.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+
+  body.has-custom-cursor input[type="range"],
+  body.has-custom-cursor input[type="checkbox"],
+  body.has-custom-cursor input[type="radio"],
+  body.has-custom-cursor select {
+    cursor: pointer !important;
+  }
+
+  body.has-custom-cursor canvas,
+  body.has-custom-cursor model-viewer,
+  body.has-custom-cursor iframe,
+  body.has-custom-cursor [data-cursor="native"] {
+    cursor: grab !important;
+  }
+
+  .ace-cursor-dot,
+  .ace-cursor-ring {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .ace-cursor-dot[data-visible="true"],
+  .ace-cursor-ring[data-visible="true"] {
+    opacity: 1;
+  }
+
+  /* Inner precision dot */
+  .ace-cursor-dot {
+    width: 7px;
+    height: 7px;
+    margin-left: -3.5px;
+    margin-top: -3.5px;
+    border-radius: 50%;
+    background: var(--ink, #1e211d);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.85);
+    transition:
+      opacity 0.18s ease,
+      width 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      margin 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+      background-color 0.2s ease;
+  }
+
+  .ace-cursor-dot[data-mode="pointer"] {
+    width: 6px;
+    height: 6px;
+    margin-left: -3px;
+    margin-top: -3px;
+    background: var(--brand-red, #c4433d);
+    box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.92);
+  }
+
+  .ace-cursor-dot[data-mode="zoom"] {
+    opacity: 0 !important;
+  }
+
+  .ace-cursor-dot[data-pressed="true"] {
+    width: 10px;
+    height: 10px;
+    margin-left: -5px;
+    margin-top: -5px;
+  }
+
+  /* Outer trailing architectural ring */
+  .ace-cursor-ring {
+    width: 30px;
+    height: 30px;
+    margin-left: -15px;
+    margin-top: -15px;
+    border-radius: 50%;
+    border: 1px solid rgba(30, 33, 29, 0.45);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+    background: transparent;
+    transition:
+      opacity 0.22s ease,
+      width 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      height 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      margin 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+      border-color 0.25s ease,
+      background-color 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .ace-cursor-ring[data-mode="pointer"] {
+    width: 44px;
+    height: 44px;
+    margin-left: -22px;
+    margin-top: -22px;
+    border-color: rgba(196, 67, 61, 0.78);
+    background: rgba(196, 67, 61, 0.08);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+
+  .ace-cursor-ring[data-mode="zoom"] {
+    width: 58px;
+    height: 58px;
+    margin-left: -29px;
+    margin-top: -29px;
+    border-color: rgba(255, 255, 255, 0.28);
+    background: rgba(20, 23, 19, 0.86);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+  }
+
+  .ace-cursor-ring[data-pressed="true"] {
+    width: 24px;
+    height: 24px;
+    margin-left: -12px;
+    margin-top: -12px;
+  }
+
+  .ace-cursor-ring[data-mode="pointer"][data-pressed="true"] {
+    width: 36px;
+    height: 36px;
+    margin-left: -18px;
+    margin-top: -18px;
+  }
+
+  .ace-cursor-label {
+    font-family: 'Urbanist', -apple-system, sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1;
+    user-select: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ace-cursor-dot,
+  .ace-cursor-ring {
+    display: none !important;
+  }
+}

@@ -10,6 +10,7 @@ import SmoothScroll from '@/components/SmoothScroll';
 import GlobalScrollObserver from '@/components/GlobalScrollObserver';
 import ArchitecturalAIBot from '@/components/ArchitecturalAIBot';
 import CookieConsent from '@/components/CookieConsent';
+import CustomCursor from '@/components/CustomCursor';
 
 // Root layout for Ace Spaces India architectural platform
 
@@ -272,6 +273,7 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <GlobalScrollObserver />
+        <CustomCursor />
         <SiteContentProvider>
           <SampleProvider>
             <SiteHeader />
