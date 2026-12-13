@@ -51,11 +51,13 @@ export async function GET(req: NextRequest) {
         modelId: foundModel.id,
         modelName: foundModel.name,
         modelCode: foundModel.code,
-        shape: (foundModel.category === 'circular' ? 'round' : foundModel.category === 'oval' ? 'oval' : 'rectangular') as any,
+        shape: (foundModel.shape === 'rectangular' || foundModel.shape === 'round' || foundModel.shape === 'capsule' || foundModel.shape === 'oval'
+          ? foundModel.shape
+          : foundModel.category === 'circular' ? 'round' : foundModel.category === 'oval' ? 'oval' : 'rectangular') as any,
         width,
         depth,
         height,
-        covedRadius: 12,
+        covedRadius: foundModel.covedRadius || 12,
         materialSlug: foundMat.slug,
         materialName: foundMat.name,
         materialHex: foundMat.hexColor,

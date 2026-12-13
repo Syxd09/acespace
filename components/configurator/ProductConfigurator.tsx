@@ -154,11 +154,12 @@ export default function ProductConfigurator({
     if (typeof window !== 'undefined') {
       const searchParams = new URLSearchParams(window.location.search);
       const decoded = decodeUrlParamsToConfig(searchParams);
-      if (decoded && decoded.width) {
-        setConfig(prev => ({
-          ...prev,
+      if (decoded && (decoded.width || decoded.presetId)) {
+        const matchedPreset = CONFIGURATOR_PRESETS.find(p => p.id === decoded.presetId) || defaultPreset;
+        setConfig({
+          ...matchedPreset.defaultConfig,
           ...decoded,
-        }));
+        });
         if (autoLaunchAr) {
           setShowArModal(true);
         }
@@ -3298,27 +3299,8 @@ export default function ProductConfigurator({
           </div>
         </div>
 
-        {/* Right: Export, AR & Primary Quote CTA */}
+        {/* Right: AR & Primary Quote CTA */}
         <div className="configurator-action-bar-ctas">
-          <button
-            type="button"
-            onClick={handleSaveJson}
-            title="Download JSON Spec File"
-            style={{
-              background: 'transparent',
-              color: '#dcdad2',
-              border: '1px solid rgba(255,255,255,0.22)',
-              padding: '11px 18px',
-              fontFamily: 'Urbanist, sans-serif',
-              fontSize: '11px',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-            }}
-          >
-            Export JSON
-          </button>
-
           <button
             type="button"
             onClick={() => setShowArModal(true)}

@@ -5,6 +5,7 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import { productsData, getProductBySlug } from '@/data/products';
 import ProductImageGallery from '@/components/ProductImageGallery';
+import { SITE_URL } from '@/lib/siteConfig';
 
 interface ProductPageProps {
   params: Promise<{
@@ -30,18 +31,18 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
 
   const pageTitle = `${product.name} — Architectural Solid Surface Specification`;
   const pageDesc = product.heroDescription;
-  const imageUrl = product.image ? `https://acespacesindia.vercel.app${product.image}` : 'https://acespacesindia.vercel.app/assets/hero-ace.png';
+  const imageUrl = product.image ? `${SITE_URL}${product.image}` : `${SITE_URL}/assets/hero-ace.png`;
 
   return {
     title: pageTitle,
     description: pageDesc,
     alternates: {
-      canonical: `https://acespacesindia.vercel.app/products/${product.slug}`,
+      canonical: `${SITE_URL}/products/${product.slug}`,
     },
     openGraph: {
       title: pageTitle,
       description: pageDesc,
-      url: `https://acespacesindia.vercel.app/products/${product.slug}`,
+      url: `${SITE_URL}/products/${product.slug}`,
       images: [
         {
           url: imageUrl,
@@ -74,7 +75,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   const nextProduct = productsData[(currentIndex + 1) % productsData.length];
 
   const rawProdImg = product.image || '/assets/hero-ace.png';
-  const schemaProdImg = rawProdImg.startsWith('http') ? rawProdImg : `https://acespacesindia.vercel.app${rawProdImg.startsWith('/') ? '' : '/'}${rawProdImg}`;
+  const schemaProdImg = rawProdImg.startsWith('http') ? rawProdImg : `${SITE_URL}${rawProdImg.startsWith('/') ? '' : '/'}${rawProdImg}`;
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -92,7 +93,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
     manufacturer: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
+      url: SITE_URL,
     },
     material: 'DuPont™ Corian® Solid Surface (Zero Silica)',
     offers: {

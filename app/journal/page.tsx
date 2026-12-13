@@ -6,6 +6,7 @@ import JournalExplorer from '@/components/JournalExplorer';
 import ScrollReveal from '@/components/ScrollReveal';
 import JsonLd from '@/components/JsonLd';
 import { journalArticles } from '@/data/journal';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Journal & Architectural Essays — Material Science & Fabrication Philosophy',
@@ -19,16 +20,16 @@ export const metadata: Metadata = {
     'architectural fabrication journal',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/journal',
+    canonical: `${SITE_URL}/journal`,
     types: {
-      'application/rss+xml': 'https://acespacesindia.vercel.app/journal/feed.xml',
+      'application/rss+xml': `${SITE_URL}/journal/feed.xml`,
     },
   },
   openGraph: {
     title: 'Journal & Material Essays | Ace Spaces',
     description:
       'Notes on making, material science, zero-silica health, and fabrication philosophy from our Bengaluru atelier.',
-    url: 'https://acespacesindia.vercel.app/journal',
+    url: `${SITE_URL}/journal`,
     images: [
       {
         url: '/assets/material-macro.png',
@@ -52,17 +53,17 @@ const journalJsonLd = {
   '@type': 'Blog',
   name: 'Ace Spaces Architectural Journal',
   description: 'Notes on architectural surfaces, fabrication science, and monolithic spatial practice.',
-  url: 'https://acespacesindia.vercel.app/journal',
+  url: `${SITE_URL}/journal`,
   blogPost: journalArticles.map((article) => ({
     '@type': 'BlogPosting',
     headline: article.title,
     description: article.summary,
-    url: `https://acespacesindia.vercel.app/journal/${article.slug}`,
+    url: `${SITE_URL}/journal/${article.slug}`,
     author: {
       '@type': 'Organization',
       name: article.author || 'Ace Spaces',
     },
-    image: `https://acespacesindia.vercel.app${article.image}`,
+    image: `${SITE_URL}${article.image}`,
   })),
 };
 

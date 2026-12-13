@@ -56,7 +56,7 @@ const nextConfig = {
         ],
       },
       {
-        source: '/materials/(.*)',
+        source: '/materials/:path*\\.(jpg|jpeg|png|webp|svg|avif)',
         headers: [
           {
             key: 'Cache-Control',
@@ -116,8 +116,38 @@ const nextConfig = {
         ],
       },
       {
+        source: '/llms.txt',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/markdown; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=86400',
+          },
+        ],
+      },
+      {
+        source: '/llms-full.txt',
+        headers: [
+          {
+            key: 'Content-Type',
+            value: 'text/markdown; charset=utf-8',
+          },
+          {
+            key: 'Cache-Control',
+            value: 'public, max-age=3600, s-maxage=86400',
+          },
+        ],
+      },
+      {
         source: '/(.*)',
         headers: [
+          {
+            key: 'Link',
+            value: '</llms.txt>; rel="alternate"; type="text/markdown", </api/agent/catalog>; rel="service-desc"; type="application/json"',
+          },
           {
             key: 'Strict-Transport-Security',
             value: 'max-age=63072000; includeSubDomains; preload',

@@ -193,7 +193,7 @@ export default function MaterialGrid() {
               <i style={{ fontFamily: 'var(--serif, serif)', fontStyle: 'italic', fontWeight: 400 }}>Monolithic tones.</i>
             </h2>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '14px', maxWidth: '380px' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', textAlign: 'right', gap: '14px', maxWidth: '380px' }}>
             <p style={{ fontSize: '15px', color: '#555e54', margin: 0, lineHeight: 1.65 }}>
               Genuine DuPont™ Corian® solid surface slabs and colors available in our Bengaluru warehouse.
             </p>
@@ -233,8 +233,8 @@ export default function MaterialGrid() {
                 <i style={{ fontFamily: 'var(--serif, serif)', fontStyle: 'italic', fontWeight: 400 }}>Veined, textured &amp; solid finishes.</i>
               </h3>
             </div>
-            <Link className="text-link dark" href="/materials" style={{ fontFamily: 'Urbanist, sans-serif', fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}>
-              View All Materials <span>↗</span>
+            <Link className="button button-dark" href="/materials">
+              Explore Materials <span>↗</span>
             </Link>
           </div>
         </div>
@@ -244,7 +244,7 @@ export default function MaterialGrid() {
           {displayFeatured.map((m, idx) => renderCard(m, undefined, idx * 60))}
         </div>
 
-        {/* Minimalist Footnote Link */}
+        {/* Minimalist Footnote */}
         <div
           style={{
             marginTop: '48px',
@@ -260,13 +260,6 @@ export default function MaterialGrid() {
           <span style={{ fontFamily: 'Urbanist, sans-serif', fontSize: '11px', textTransform: 'uppercase', color: 'var(--muted)', letterSpacing: '0.08em' }}>
             Available in 12mm &amp; 19mm thickness · Custom CNC cutting available
           </span>
-          <Link
-            className="text-link dark"
-            href="/materials"
-            style={{ fontFamily: 'Urbanist, sans-serif', fontSize: '11px', letterSpacing: '0.06em', textTransform: 'uppercase', fontWeight: 600 }}
-          >
-            Explore All Materials <span>↗</span>
-          </Link>
         </div>
       </section>
 

@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Architectural Technical Governance & Certifications | Ace Spaces',
@@ -14,6 +15,15 @@ export const metadata: Metadata = {
     'ASTM Class 1 fire rating Bangalore',
     'zero silica architectural surfaces',
   ],
+  alternates: {
+    canonical: `${SITE_URL}/certifications`,
+  },
+  openGraph: {
+    title: 'Architectural Technical Governance & Certifications | Ace Spaces',
+    description:
+      'UL GREENGUARD Gold, NSF/ANSI 51 Food Safe, ASTM E84 Class 1 Fire Rated, and 0.00% Zero Silica certifications.',
+    url: `${SITE_URL}/certifications`,
+  },
 };
 
 const CERTIFICATIONS = [

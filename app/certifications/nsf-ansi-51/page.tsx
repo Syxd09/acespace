@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'NSF/ANSI 51 Food Safe Certified Solid Surfaces | Ace Spaces India',
@@ -14,6 +15,14 @@ export const metadata: Metadata = {
     'zero porosity worktops',
     'hospital washplanes certified',
   ],
+  alternates: {
+    canonical: `${SITE_URL}/certifications/nsf-ansi-51`,
+  },
+  openGraph: {
+    title: 'NSF/ANSI 51 Food Safe Certified Solid Surfaces | Ace Spaces India',
+    description: 'Certified non-porous food-safe solid surfaces for commercial kitchens, residences, and healthcare.',
+    url: `${SITE_URL}/certifications/nsf-ansi-51`,
+  },
 };
 
 export default function NsfAnsi51Page() {

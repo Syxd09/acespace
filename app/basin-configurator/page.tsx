@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/siteConfig';
 
 const BasinConfigurator = dynamic(
   () => import('@/components/configurator/BasinConfigurator'),
@@ -30,13 +31,13 @@ export const metadata: Metadata = {
     'architectural washbowl 3D quote',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/basin-configurator',
+    canonical: `${SITE_URL}/basin-configurator`,
   },
   openGraph: {
     title: 'Interactive 3D Basin Configurator | Ace Spaces India',
     description:
       'Configure millimetric dimensions, authentic DuPont™ Corian® finishes, pop-up drain fittings, and inspect in 1:1 Augmented Reality.',
-    url: 'https://acespacesindia.vercel.app/basin-configurator',
+    url: `${SITE_URL}/basin-configurator`,
     images: [
       {
         url: '/images/images/app_residential_artista_mist_1.jpg',
@@ -60,12 +61,12 @@ const basinConfiguratorJsonLd = {
   provider: {
     '@type': 'Organization',
     name: 'Ace Spaces India',
-    url: 'https://acespacesindia.vercel.app',
+    url: SITE_URL,
   },
 };
 
 interface BasinConfiguratorPageProps {
-  searchParams?: { model?: string; material?: string; drain?: string; launchAr?: string };
+  searchParams?: { model?: string; material?: string; drain?: string; w?: string; d?: string; h?: string; launchAr?: string };
 }
 
 export default function BasinConfiguratorPage({ searchParams }: BasinConfiguratorPageProps) {
@@ -88,6 +89,9 @@ export default function BasinConfiguratorPage({ searchParams }: BasinConfigurato
           initialModelId={params.model || 'oval-5'}
           initialMaterialSlug={params.material}
           initialDrainId={params.drain}
+          initialWidth={params.w ? parseInt(params.w, 10) : undefined}
+          initialDepth={params.d ? parseInt(params.d, 10) : undefined}
+          initialHeight={params.h ? parseInt(params.h, 10) : undefined}
           autoLaunchAr={params.launchAr === 'true'}
         />
       </Suspense>

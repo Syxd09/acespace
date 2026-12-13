@@ -1,10 +1,14 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy | Ace Spaces — Architectural Mineral Foundry',
   description: 'Privacy and data protection policy for Ace Spaces architectural clients, specifiers, and studio partners.',
+  alternates: {
+    canonical: `${SITE_URL}/privacy`,
+  },
 };
 
 export default function PrivacyPage() {

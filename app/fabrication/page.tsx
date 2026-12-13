@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import EdgeProfileCatalog from '@/components/EdgeProfileCatalog';
 import JsonLd from '@/components/JsonLd';
 import ScrollReveal from '@/components/ScrollReveal';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Digital Fabrication & Architectural Engineering — 5-Axis CNC & Thermoforming',
@@ -19,13 +20,13 @@ export const metadata: Metadata = {
     'CAD shop drawings solid surface',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/fabrication',
+    canonical: `${SITE_URL}/fabrication`,
   },
   openGraph: {
     title: 'Digital Fabrication Craft & Machinery | Ace Spaces',
     description:
       'Precision 5-axis CNC routing, industrial vacuum thermoforming, and invisible molecular seam welding in Bengaluru.',
-    url: 'https://acespacesindia.vercel.app/fabrication',
+    url: `${SITE_URL}/fabrication`,
     images: [
       {
         url: '/images/images/app_residential_calacatta_greige_2.jpg',
@@ -46,7 +47,7 @@ const fabricationJsonLd = {
       provider: {
         '@type': 'Organization',
         name: 'Ace Spaces',
-        url: 'https://acespacesindia.vercel.app',
+        url: SITE_URL,
       },
       serviceType: 'Digital Architectural Fabrication & Engineering',
       areaServed: 'India',

@@ -5,7 +5,9 @@ import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import JsonLd from '@/components/JsonLd';
 import ScrollReveal from '@/components/ScrollReveal';
+import MaterialFinishesRail from '@/components/MaterialFinishesRail';
 import { materials } from '@/data/materials';
+import { SITE_URL } from '@/lib/siteConfig';
 
 const ColourLibrary = dynamic(() => import('@/components/ColourLibrary'), {
   ssr: false,
@@ -31,13 +33,13 @@ export const metadata: Metadata = {
     'Calacatta Greige solid surface',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/materials',
+    canonical: `${SITE_URL}/materials`,
   },
   openGraph: {
     title: 'Materials & Colours — Substrates, Slabs & Palette | Ace Spaces',
     description:
       'Calibrated through-body mineral slabs (3660 × 760mm) and 20+ architectural solid surface colorways. Zero-silica, non-porous, and certified for luxury architecture.',
-    url: 'https://acespacesindia.vercel.app/materials',
+    url: `${SITE_URL}/materials`,
     images: [
       {
         url: '/assets/hero-ace.png',
@@ -71,14 +73,14 @@ const materialsJsonLd = {
           name: m.name,
           identifier: m.code,
           description: m.description,
-          image: `https://acespacesindia.vercel.app${m.textureImage || m.image}`,
+          image: `${SITE_URL}${m.textureImage || m.image}`,
           category: 'Building Materials / Solid Surface Slabs',
           material: 'Aluminium Trihydrate (ATH) & Pure PMMA Acrylic Resin',
           offers: {
             '@type': 'Offer',
             availability: 'https://schema.org/InStock',
             priceCurrency: 'INR',
-            url: `https://acespacesindia.vercel.app/materials/${m.slug}`,
+            url: `${SITE_URL}/materials/${m.slug}`,
           },
         },
       })),
@@ -231,75 +233,7 @@ export default function MaterialsAndColoursPage() {
           </p>
         </ScrollReveal>
 
-        <div className="sequence-monograph-rail">
-          <article className="sequence-step-item">
-            <div className="sequence-step-header">
-              <span className="sequence-step-num">01</span>
-              <span className="sequence-step-divider">—</span>
-              <span className="sequence-step-phase">Solids</span>
-              <div className="sequence-step-line" />
-            </div>
-            <div className="sequence-step-body" style={{ paddingTop: '8px' }}>
-              <h3 className="sequence-step-title" style={{ fontSize: '19px' }}>Solid Colors</h3>
-              <p className="sequence-step-desc">Clean, uniform colors with a smooth, satin touch for seamless surfaces.</p>
-              <div className="sequence-step-footer">
-                <span className="sequence-footer-label">Composition</span>
-                <span className="sequence-footer-val">Homogeneous</span>
-              </div>
-            </div>
-          </article>
-
-          <article className="sequence-step-item">
-            <div className="sequence-step-header">
-              <span className="sequence-step-num">02</span>
-              <span className="sequence-step-divider">—</span>
-              <span className="sequence-step-phase">Veined</span>
-              <div className="sequence-step-line" />
-            </div>
-            <div className="sequence-step-body" style={{ paddingTop: '8px' }}>
-              <h3 className="sequence-step-title" style={{ fontSize: '19px' }}>Veined &amp; Marble</h3>
-              <p className="sequence-step-desc">Flowing veined patterns that run through the entire slab thickness, continuous across edges.</p>
-              <div className="sequence-step-footer">
-                <span className="sequence-footer-label">Grain</span>
-                <span className="sequence-footer-val">Through-Body</span>
-              </div>
-            </div>
-          </article>
-
-          <article className="sequence-step-item">
-            <div className="sequence-step-header">
-              <span className="sequence-step-num">03</span>
-              <span className="sequence-step-divider">—</span>
-              <span className="sequence-step-phase">Aggregates</span>
-              <div className="sequence-step-line" />
-            </div>
-            <div className="sequence-step-body" style={{ paddingTop: '8px' }}>
-              <h3 className="sequence-step-title" style={{ fontSize: '19px' }}>Textured &amp; Terrazzo</h3>
-              <p className="sequence-step-desc">Natural mineral flecks that add depth and subtle texture to busy countertops.</p>
-              <div className="sequence-step-footer">
-                <span className="sequence-footer-label">Texture</span>
-                <span className="sequence-footer-val">Tactile Matrix</span>
-              </div>
-            </div>
-          </article>
-
-          <article className="sequence-step-item">
-            <div className="sequence-step-header">
-              <span className="sequence-step-num">04</span>
-              <span className="sequence-step-divider">—</span>
-              <span className="sequence-step-phase">Translucent</span>
-              <div className="sequence-step-line" />
-            </div>
-            <div className="sequence-step-body" style={{ paddingTop: '8px' }}>
-              <h3 className="sequence-step-title" style={{ fontSize: '19px' }}>Translucent &amp; Backlit</h3>
-              <p className="sequence-step-desc">Sheets that softly diffuse light, perfect for illuminated bars, reception counters, and feature walls.</p>
-              <div className="sequence-step-footer">
-                <span className="sequence-footer-label">Luminance</span>
-                <span className="sequence-footer-val">Diffused</span>
-              </div>
-            </div>
-          </article>
-        </div>
+        <MaterialFinishesRail />
       </section>
 
       {/* Comprehensive Colour & Swatch Library Component */}

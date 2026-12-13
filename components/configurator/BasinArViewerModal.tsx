@@ -72,7 +72,7 @@ export const BasinArViewerModal: React.FC<BasinArViewerModalProps> = ({
   if (!isOpen) return null;
 
   const origin = typeof window !== 'undefined' ? window.location.origin : 'https://acespacesindia.vercel.app';
-  const mobileViewerUrl = `${origin}/basin-configurator?model=${encodeURIComponent(config.modelId)}&material=${encodeURIComponent(config.materialSlug)}&drain=${encodeURIComponent(config.drainTypeId)}&launchAr=true`;
+  const mobileViewerUrl = `${origin}/basin-configurator?model=${encodeURIComponent(config.modelId)}&material=${encodeURIComponent(config.materialSlug)}&drain=${encodeURIComponent(config.drainTypeId)}&w=${config.width}&d=${config.depth}&h=${config.height}&launchAr=true`;
   
   // Public HTTPS URL ending with .glb — REQUIRED for Google Scene Viewer & Quick Look to load model from remote process
   const remoteGlbUrl = `${origin}/api/model/acespaces-basin-${encodeURIComponent(config.modelCode || config.modelId)}.glb?type=basin&model=${encodeURIComponent(config.modelId)}&material=${encodeURIComponent(config.materialSlug)}&drain=${encodeURIComponent(config.drainTypeId)}&w=${config.width}&d=${config.depth}&h=${config.height}`;

@@ -5,6 +5,7 @@ import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import ScrollReveal from '@/components/ScrollReveal';
 import { productsData } from '@/data/products';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Architectural Products — Benchtops, Sinks, Washplanes & Vanities',
@@ -20,13 +21,13 @@ export const metadata: Metadata = {
     'bespoke 3D thermoformed furniture',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/products',
+    canonical: `${SITE_URL}/products`,
   },
   openGraph: {
     title: 'Architectural Products — Benchtops, Sinks, Washplanes & Vanities | Ace Spaces',
     description:
       'Precision-engineered monolithic solid surface systems fabricated with 5-axis CNC accuracy and invisible molecular welds.',
-    url: 'https://acespacesindia.vercel.app/products',
+    url: `${SITE_URL}/products`,
     images: [
       {
         url: '/images/images/app_residential_calacatta_greige_1.jpg',
@@ -59,7 +60,7 @@ const productsJsonLd = {
       identifier: p.code,
       category: p.categoryName,
       description: p.heroDescription,
-      image: `https://acespacesindia.vercel.app${p.image}`,
+      image: `${SITE_URL}${p.image}`,
       brand: {
         '@type': 'Brand',
         name: 'Ace Spaces',
@@ -68,7 +69,7 @@ const productsJsonLd = {
         '@type': 'Offer',
         availability: 'https://schema.org/InStock',
         priceCurrency: 'INR',
-        url: `https://acespacesindia.vercel.app/products/${p.slug}`,
+        url: `${SITE_URL}/products/${p.slug}`,
       },
     },
   })),

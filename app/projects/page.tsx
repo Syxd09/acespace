@@ -7,6 +7,7 @@ import ScrollReveal from '@/components/ScrollReveal';
 import JsonLd from '@/components/JsonLd';
 import { getSiteContent } from '@/data/contentStore';
 import { defaultProjectsList } from '@/data/contentTypes';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
     'Corian installation examples',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/projects',
+    canonical: `${SITE_URL}/projects`,
   },
   openGraph: {
     title: 'Selected Architectural Projects | Ace Spaces',
     description:
       'Monolithic solid surface installations across luxury residential, hospitality, commercial, and retail practices in India.',
-    url: 'https://acespacesindia.vercel.app/projects',
+    url: `${SITE_URL}/projects`,
     images: [
       {
         url: '/images/images/app_residential_stonecrest_smoke_1.jpg',
@@ -63,8 +64,8 @@ export default function ProjectsPage() {
         '@type': 'CreativeWork',
         name: p.title,
         description: p.description,
-        image: `https://acespacesindia.vercel.app${p.image}`,
-        url: `https://acespacesindia.vercel.app/projects/${p.slug}`,
+        image: `${SITE_URL}${p.image}`,
+        url: `${SITE_URL}/projects/${p.slug}`,
       },
     })),
   };

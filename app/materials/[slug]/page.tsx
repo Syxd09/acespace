@@ -7,6 +7,7 @@ import { materials as defaultMaterials } from '@/data/materials';
 import { projects } from '@/data/projects';
 import { getSiteContent } from '@/data/contentStore';
 import SpecimenZoomViewer from '@/components/SpecimenZoomViewer';
+import { SITE_URL } from '@/lib/siteConfig';
 
 function findMaterialBySlug(source: typeof defaultMaterials, inputSlug: string) {
   if (!inputSlug) return undefined;
@@ -98,8 +99,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const material = findMaterialBySlug(source, params.slug);
   if (!material) return { title: 'Material Not Found — Ace Spaces' };
 
-  const canonicalUrl = `https://acespacesindia.vercel.app/materials/${material.slug}`;
-  const imageUrl = material.image || material.textureImage || 'https://acespacesindia.vercel.app/assets/hero-ace.png';
+  const canonicalUrl = `${SITE_URL}/materials/${material.slug}`;
+  const imageUrl = material.image || material.textureImage || `${SITE_URL}/assets/hero-ace.png`;
   const pageTitle = `${material.name} (${material.code}) — Solid Surface Material Specimen`;
   const pageDesc = `${material.description} Available in ${material.thicknessOptions.join(', ')} thickness (${material.dimensions}). Calibrated zero-silica through-body solid surface in Bengaluru, India.`;
 
@@ -156,7 +157,7 @@ export default function MaterialDetailPage({ params }: { params: { slug: string 
   });
 
   const rawMatImg = material.image || material.textureImage || '/assets/hero-ace.png';
-  const schemaMatImg = rawMatImg.startsWith('http') ? rawMatImg : `https://acespacesindia.vercel.app${rawMatImg.startsWith('/') ? '' : '/'}${rawMatImg}`;
+  const schemaMatImg = rawMatImg.startsWith('http') ? rawMatImg : `${SITE_URL}${rawMatImg.startsWith('/') ? '' : '/'}${rawMatImg}`;
 
   const productSchema = {
     '@context': 'https://schema.org',
@@ -173,7 +174,7 @@ export default function MaterialDetailPage({ params }: { params: { slug: string 
     manufacturer: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
+      url: SITE_URL,
     },
     color: material.colour || material.colorFamily,
     material: 'Acrylic Solid Surface (ATH-PMMA Matrix, Zero Silica)',

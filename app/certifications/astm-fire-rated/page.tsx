@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'ASTM Class 1 Fire Rated Solid Surface Systems | Ace Spaces India',
@@ -14,6 +15,14 @@ export const metadata: Metadata = {
     'commercial interior fire safety compliance',
     'NFPA 255 compliant surfaces',
   ],
+  alternates: {
+    canonical: `${SITE_URL}/certifications/astm-fire-rated`,
+  },
+  openGraph: {
+    title: 'ASTM Class 1 Fire Rated Solid Surface Systems | Ace Spaces India',
+    description: 'ASTM E84 Class 1 (Class A) fire-rated solid surface panels for commercial and public interiors.',
+    url: `${SITE_URL}/certifications/astm-fire-rated`,
+  },
 };
 
 export default function AstmFireRatedPage() {

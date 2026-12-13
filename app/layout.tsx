@@ -1,4 +1,5 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
+import { Epilogue, Manrope, Oswald, Urbanist } from 'next/font/google';
 import './globals.css';
 import SiteHeader from '@/components/SiteHeader';
 import SiteFooter from '@/components/SiteFooter';
@@ -10,12 +11,47 @@ import SmoothScroll from '@/components/SmoothScroll';
 import GlobalScrollObserver from '@/components/GlobalScrollObserver';
 import ArchitecturalAIBot from '@/components/ArchitecturalAIBot';
 import CookieConsent from '@/components/CookieConsent';
-import CustomCursor from '@/components/CustomCursor';
+import { SITE_URL } from '@/lib/siteConfig';
+
+// Self-hosted Google Fonts via next/font (zero render-blocking requests, zero CLS)
+const urbanist = Urbanist({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600', '700'],
+  variable: '--font-urbanist',
+  display: 'swap',
+});
+
+const epilogue = Epilogue({
+  subsets: ['latin'],
+  weight: ['300', '400', '500', '600'],
+  variable: '--font-epilogue',
+  display: 'swap',
+});
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+const oswald = Oswald({
+  subsets: ['latin'],
+  weight: ['200', '300', '400', '500', '600'],
+  variable: '--font-oswald',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#e9e8e2',
+};
 
 // Root layout for Ace Spaces India architectural platform
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://acespacesindia.vercel.app'),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: 'Ace Spaces - Material, made architectural',
     template: '%s | Ace Spaces',
@@ -72,7 +108,7 @@ export const metadata: Metadata = {
     title: 'Ace Spaces - The Source of Material, Where Spaces Begin',
     description:
       'The primary raw material hub for architects, interior designers, and bespoke builders - supplying certified DuPont™ Corian® solid surfaces, mineral slabs, and digital fabrication in Bengaluru, India.',
-    url: 'https://acespacesindia.vercel.app',
+    url: SITE_URL,
     siteName: 'Ace Spaces',
     locale: 'en_IN',
     type: 'website',
@@ -93,10 +129,10 @@ export const metadata: Metadata = {
     images: ['/assets/hero-ace.png'],
   },
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app',
+    canonical: SITE_URL,
     types: {
-      'text/markdown': 'https://acespacesindia.vercel.app/llms.txt',
-      'application/rss+xml': 'https://acespacesindia.vercel.app/journal/feed.xml',
+      'text/markdown': `${SITE_URL}/llms.txt`,
+      'application/rss+xml': `${SITE_URL}/journal/feed.xml`,
     },
   },
 };
@@ -106,7 +142,7 @@ const jsonLdGraph = {
   '@graph': [
     {
       '@type': 'HomeAndConstructionBusiness',
-      '@id': 'https://acespacesindia.vercel.app/#organization',
+      '@id': `${SITE_URL}/#organization`,
       name: 'Ace Spaces',
       legalName: 'Ace Spaces Private Limited',
       alternateName: [
@@ -114,9 +150,9 @@ const jsonLdGraph = {
         'Ace Spaces DuPont Corian Partner',
         'Ace Spaces Material Hub Bengaluru',
       ],
-      image: 'https://acespacesindia.vercel.app/assets/hero-ace.png',
-      logo: 'https://acespacesindia.vercel.app/logo/icon-logo-transparent.png',
-      url: 'https://acespacesindia.vercel.app',
+      image: `${SITE_URL}/assets/hero-ace.png`,
+      logo: `${SITE_URL}/logo/icon-logo-transparent.png`,
+      url: SITE_URL,
       telephone: '+919741044776',
       email: 'studio@acespaces.in',
       priceRange: '₹₹₹₹',
@@ -190,17 +226,17 @@ const jsonLdGraph = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://acespacesindia.vercel.app/#website',
-      url: 'https://acespacesindia.vercel.app',
+      '@id': `${SITE_URL}/#website`,
+      url: SITE_URL,
       name: 'Ace Spaces',
       publisher: {
-        '@id': 'https://acespacesindia.vercel.app/#organization',
+        '@id': `${SITE_URL}/#organization`,
       },
       potentialAction: {
         '@type': 'SearchAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: 'https://acespacesindia.vercel.app/materials?q={search_term_string}',
+          urlTemplate: `${SITE_URL}/materials?q={search_term_string}`,
         },
         'query-input': 'required name=search_term_string',
       },
@@ -214,19 +250,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${urbanist.variable} ${epilogue.variable} ${manrope.variable} ${oswald.variable}`}
+    >
       <head>
         {/* Local Geo & Geographic Positioning Meta Tags */}
         <meta name="geo.region" content="IN-KA" />
         <meta name="geo.placename" content="Bengaluru" />
         <meta name="geo.position" content="12.9716;77.6412" />
         <meta name="ICBM" content="12.9716, 77.6412" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@200;300;400;500;600&family=Urbanist:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
         {/* Agentic Browsing & AI Crawler Specification */}
         <link
           rel="alternate"
@@ -273,7 +307,6 @@ export default function RootLayout({
         </a>
         <SmoothScroll />
         <GlobalScrollObserver />
-        <CustomCursor />
         <SiteContentProvider>
           <SampleProvider>
             <SiteHeader />

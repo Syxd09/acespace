@@ -23,6 +23,9 @@ interface BasinConfiguratorProps {
   initialModelId?: string;
   initialMaterialSlug?: string;
   initialDrainId?: string;
+  initialWidth?: number;
+  initialDepth?: number;
+  initialHeight?: number;
   autoLaunchAr?: boolean;
 }
 
@@ -30,6 +33,9 @@ export default function BasinConfigurator({
   initialModelId = 'oval-5',
   initialMaterialSlug,
   initialDrainId,
+  initialWidth,
+  initialDepth,
+  initialHeight,
   autoLaunchAr = false,
 }: BasinConfiguratorProps) {
   // Initialize state from model
@@ -42,9 +48,9 @@ export default function BasinConfigurator({
       modelName: defaultModel.name,
       modelCode: defaultModel.code,
       shape: (defaultModel.shape === 'rectangular' || defaultModel.shape === 'round' || defaultModel.shape === 'capsule') ? defaultModel.shape : 'oval',
-      width: defaultModel.width,
-      depth: defaultModel.depth,
-      height: defaultModel.height,
+      width: initialWidth && !isNaN(initialWidth) ? initialWidth : defaultModel.width,
+      depth: initialDepth && !isNaN(initialDepth) ? initialDepth : defaultModel.depth,
+      height: initialHeight && !isNaN(initialHeight) ? initialHeight : defaultModel.height,
       covedRadius: defaultModel.covedRadius || 12,
     };
 
@@ -1389,27 +1395,8 @@ export default function BasinConfigurator({
           </div>
         </div>
 
-        {/* Right: Export JSON, AR & Primary Quote CTA */}
+        {/* Right: AR & Primary Quote CTA */}
         <div className="configurator-action-bar-ctas">
-          <button
-            type="button"
-            onClick={handleSaveJson}
-            title="Download JSON Spec File"
-            style={{
-              background: 'transparent',
-              color: '#dcdad2',
-              border: '1px solid rgba(255,255,255,0.22)',
-              padding: '11px 18px',
-              fontFamily: 'Urbanist, sans-serif',
-              fontSize: '11px',
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-              cursor: 'pointer',
-            }}
-          >
-            Export JSON
-          </button>
-
           <button
             type="button"
             onClick={() => setShowArModal(true)}

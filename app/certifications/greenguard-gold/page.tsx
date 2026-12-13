@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'GREENGUARD Gold Certified Solid Surface | Ace Spaces India',
@@ -14,6 +15,14 @@ export const metadata: Metadata = {
     'LEED v4 low emitting materials',
     'healthcare architectural surfaces India',
   ],
+  alternates: {
+    canonical: `${SITE_URL}/certifications/greenguard-gold`,
+  },
+  openGraph: {
+    title: 'GREENGUARD Gold Certified Solid Surface | Ace Spaces India',
+    description: 'UL GREENGUARD Gold certified solid surfaces with ultra-low VOC emissions and 0.00% crystalline silica.',
+    url: `${SITE_URL}/certifications/greenguard-gold`,
+  },
 };
 
 export default function GreenguardGoldPage() {

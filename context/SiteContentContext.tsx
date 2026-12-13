@@ -104,13 +104,9 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
           const isStale = !cachedTime || (Date.now() - cachedTime > 6 * 60 * 60 * 1000);
 
           if (!isStale) {
-            if (parsed.heroSlides && parsed.heroSlides.length > 0) {
-              const isCurrentSchema = parsed.heroSlides.length === 4 && parsed.heroSlides[0]?.title === 'Solid by design.';
-              if (isCurrentSchema) {
-                setHeroSlides(parsed.heroSlides);
-              } else {
-                setHeroSlides(defaultHeroSlides);
-              }
+            if (Array.isArray(parsed.heroSlides) && parsed.heroSlides.length > 0) {
+              const hasValidSlides = parsed.heroSlides.every((s: any) => s && typeof s.title === 'string');
+              setHeroSlides(hasValidSlides ? parsed.heroSlides : defaultHeroSlides);
             }
             if (parsed.materials && parsed.materials.length > 0) setMaterials(parsed.materials);
             if (parsed.applicationSectors && parsed.applicationSectors.length > 0) setApplicationSectors(parsed.applicationSectors);
@@ -288,11 +284,23 @@ export function SiteContentProvider({ children }: { children: React.ReactNode })
         body: JSON.stringify(currentData),
       });
 
-      return res.ok;
+      if (!res.ok) {
+        console.error('Server rejected content save:', res.status, res.statusText);
+        return false;
+      }
+
+      const result = await res.json().catch(() => null);
+      if (result?.content) {
+        if (typeof window !== 'undefined') {
+          localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify({ ...result.content, _cachedAt: Date.now() }));
+        }
+        broadcastRealtimeEvent('CONTENT_UPDATED', result.content);
+      }
+
+      return true;
     } catch (err) {
       console.error('Failed to save content to server:', err);
-      // Return true if saved to local storage so user flow is not broken
-      return true;
+      return false;
     } finally {
       setIsLoading(false);
     }

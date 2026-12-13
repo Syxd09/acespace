@@ -9,7 +9,7 @@ import { defaultHeroSlides } from '@/data/contentTypes';
 export default function HeroSlider() {
   const { heroSlides } = useSiteContent();
 
-  const slides = (heroSlides && heroSlides.length === 4 && heroSlides[0]?.title === 'Solid by design.')
+  const slides = (Array.isArray(heroSlides) && heroSlides.length > 0)
     ? heroSlides
     : defaultHeroSlides;
   const [currentSlide, setCurrentSlide] = useState(0);

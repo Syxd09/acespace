@@ -6,6 +6,9 @@ import { applicationSectors as defaultSectors } from '@/data/applications';
 import ApplicationSlider from '@/components/ApplicationSlider';
 import ScrollReveal from '@/components/ScrollReveal';
 import { getSiteContent } from '@/data/contentStore';
+import { SITE_URL } from '@/lib/siteConfig';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Architectural Applications — Spatial Typologies & Surface Context',
@@ -20,13 +23,13 @@ export const metadata: Metadata = {
     'thermoformed curved wall cladding',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/applications',
+    canonical: `${SITE_URL}/applications`,
   },
   openGraph: {
     title: 'Architectural Applications — Spatial Typologies | Ace Spaces',
     description:
       'Seamless hygiene, thermal stability, and 5-axis CNC digital fabrication across six distinct spatial sectors in India.',
-    url: 'https://acespacesindia.vercel.app/applications',
+    url: `${SITE_URL}/applications`,
     siteName: 'Ace Spaces',
     locale: 'en_IN',
     type: 'website',
@@ -51,19 +54,19 @@ export default function ApplicationsPage() {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
     name: 'Ace Spaces Architectural Typologies & Applications',
-    url: 'https://acespacesindia.vercel.app/applications',
+    url: `${SITE_URL}/applications`,
     description:
       'Architectural solid surface applications spanning Residential, Hospitality, Corporate, Retail, Healthcare, and Public Infrastructure.',
     provider: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
+      url: SITE_URL,
     },
     hasPart: sectors.map((s) => ({
       '@type': 'Service',
       name: s.title,
       description: s.heroDescription || s.overview,
-      url: `https://acespacesindia.vercel.app/applications/${s.id}`,
+      url: `${SITE_URL}/applications/${s.id}`,
     })),
   };
 

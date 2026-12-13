@@ -1,6 +1,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: '10-Year Renewable Guarantee | Ace Spaces India — Architectural Warranty',
@@ -13,6 +14,14 @@ export const metadata: Metadata = {
     'architectural warranty transferrable',
     'solid surface refinishing service',
   ],
+  alternates: {
+    canonical: `${SITE_URL}/guarantee`,
+  },
+  openGraph: {
+    title: '10-Year Renewable Guarantee | Ace Spaces India',
+    description: '10-Year Renewable Product and Fabrication Guarantee for DuPont™ Corian® solid surfaces.',
+    url: `${SITE_URL}/guarantee`,
+  },
 };
 
 export default function GuaranteePage() {

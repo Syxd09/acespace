@@ -265,24 +265,18 @@ export default function AdminPage() {
     }
     if (contextMaterials && contextMaterials.length > 0) {
       setLocalMaterials(contextMaterials);
-      if (!selectedMaterialSlug && contextMaterials[0]) {
-        setSelectedMaterialSlug(contextMaterials[0].slug);
-      }
+      setSelectedMaterialSlug(prev => prev || contextMaterials[0]?.slug || '');
     }
     if (contextSectors && contextSectors.length > 0) {
       setLocalSectors(contextSectors);
     }
     if (contextJournals && contextJournals.length > 0) {
       setLocalJournalArticles(contextJournals);
-      if (!selectedJournalSlug && contextJournals[0]) {
-        setSelectedJournalSlug(contextJournals[0].slug);
-      }
+      setSelectedJournalSlug(prev => prev || contextJournals[0]?.slug || '');
     }
     if (contextProjects && contextProjects.length > 0) {
       setLocalProjects(contextProjects);
-      if (!selectedProjectSlug && contextProjects[0]) {
-        setSelectedProjectSlug(contextProjects[0].slug);
-      }
+      setSelectedProjectSlug(prev => prev || contextProjects[0]?.slug || '');
     }
     if (contextStudioContact) {
       setLocalStudioContact(prev => ({
@@ -298,7 +292,7 @@ export default function AdminPage() {
         ...contextAbout,
       }));
     }
-  }, [contextHeroSlides, contextMaterials, contextSectors, contextJournals, contextProjects, contextStudioContact, contextAbout, selectedMaterialSlug, selectedJournalSlug, selectedProjectSlug]);
+  }, [contextHeroSlides, contextMaterials, contextSectors, contextJournals, contextProjects, contextStudioContact, contextAbout]);
 
   // Load media assets
   const isValidImageSrc = (src?: string): src is string => {
@@ -805,8 +799,13 @@ ${order.items.map((it, idx) => `[ ] ${idx + 1}. ${it.name} | Finish: ${it.finish
     formData.append('file', file);
     setUploading(true);
     try {
+      const adminToken = typeof window !== 'undefined' ? sessionStorage.getItem('acespaces_admin_token') : null;
+      const headers: Record<string, string> = {};
+      if (adminToken) headers['Authorization'] = `Bearer ${adminToken}`;
+
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
+        headers,
         body: formData,
       });
       const data = await res.json();

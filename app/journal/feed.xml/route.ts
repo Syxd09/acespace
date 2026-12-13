@@ -1,11 +1,12 @@
 import { NextResponse } from 'next/server';
 import { journalArticles } from '@/data/journal';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const dynamic = 'force-static';
 export const revalidate = 86400; // 24 hours
 
 export async function GET() {
-  const BASE_URL = 'https://acespacesindia.vercel.app';
+  const BASE_URL = SITE_URL;
   const buildDate = new Date().toUTCString();
 
   const itemsXml = journalArticles

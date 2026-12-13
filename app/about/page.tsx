@@ -4,19 +4,20 @@ import Image from 'next/image';
 import type { Metadata } from 'next';
 import JsonLd from '@/components/JsonLd';
 import ScrollReveal from '@/components/ScrollReveal';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'About Us — Studio Philosophy & Craft | Ace Spaces',
   description:
     'Ace Spaces is a Bengaluru-based architectural fabrication atelier and authorized DuPont™ Corian® partner. Precision CNC cutting, thermoforming, and zero-silica mineral surfaces across India.',
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/about',
+    canonical: `${SITE_URL}/about`,
   },
   openGraph: {
     title: 'About Us — Studio Philosophy & Craft | Ace Spaces',
     description:
       'Architectural fabrication atelier in Bengaluru. Certified DuPont™ Corian® solid surfaces, 5-axis CNC machining, and bespoke joinery.',
-    url: 'https://acespacesindia.vercel.app/about',
+    url: `${SITE_URL}/about`,
     images: [
       {
         url: '/images/images/app_commercial_bleached_nuwood.jpg',
@@ -32,7 +33,7 @@ const aboutJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'AboutPage',
   name: 'About Ace Spaces',
-  url: 'https://acespacesindia.vercel.app/about',
+  url: `${SITE_URL}/about`,
   description:
     'Ace Spaces is an architectural fabrication studio and authorized DuPont™ Corian® partner in Bengaluru, India.',
   mainEntity: {

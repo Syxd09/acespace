@@ -201,9 +201,9 @@ export class Basin3DEngine {
             float bSum = blending.x + blending.y + blending.z;
             blending = blending / max(bSum, 0.00001);
 
-            vec2 uvX = vLocalPos.zy * uTextureScale;
-            vec2 uvY = vLocalPos.xz * uTextureScale;
-            vec2 uvZ = vLocalPos.xy * uTextureScale;
+            vec2 uvX = vLocalPos.zy * uTextureScale + 0.5;
+            vec2 uvY = vLocalPos.xz * uTextureScale + 0.5;
+            vec2 uvZ = vLocalPos.xy * uTextureScale + 0.5;
 
             vec4 colX = texture2D(uTexture, uvX);
             vec4 colY = texture2D(uTexture, uvY);
@@ -353,8 +353,8 @@ export class Basin3DEngine {
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, potCanvas);
         gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       }
@@ -827,7 +827,7 @@ export class Basin3DEngine {
           gl.bindTexture(gl.TEXTURE_2D, this.activeTexture);
           gl.uniform1i(gl.getUniformLocation(this.program, 'uTexture'), 0);
           gl.uniform1i(gl.getUniformLocation(this.program, 'uHasTexture'), 1);
-          gl.uniform1f(gl.getUniformLocation(this.program, 'uTextureScale'), 2.2);
+          gl.uniform1f(gl.getUniformLocation(this.program, 'uTextureScale'), 0.85);
         } else {
           gl.uniform1i(gl.getUniformLocation(this.program, 'uHasTexture'), 0);
         }

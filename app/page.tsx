@@ -6,25 +6,29 @@ import MaterialGrid from '@/components/MaterialGrid';
 import ScrollReveal from '@/components/ScrollReveal';
 import HeroSlider from '@/components/HeroSlider';
 import CoroShowcase from '@/components/CoroShowcase';
+import JsonLd from '@/components/JsonLd';
 import { getSiteContent } from '@/data/contentStore';
+import { SITE_URL } from '@/lib/siteConfig';
 import {
   generateWhatsAppUrl,
   DEFAULT_WHATSAPP_NUMBER,
   DEFAULT_WHATSAPP_DISPLAY,
 } from '@/lib/whatsapp';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
   title: 'Ace Spaces - The Source of Material, Where Spaces Begin | DuPont™ Corian® Partner',
   description:
     'Primary architectural raw material hub, authorized DuPont™ Corian® distributor, and digital fabrication workshop in Bengaluru, India. Powering Coro Crafted Collective with calibrated through-body mineral slabs, 5-axis CNC machining, and bespoke thermoforming.',
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app',
+    canonical: SITE_URL,
   },
   openGraph: {
     title: 'Ace Spaces - Material, made architectural',
     description:
       'The foundational material hub for architects, designers, and bespoke fabricators in Bengaluru, India. Certified DuPont™ Corian® solid surfaces and 5-axis CNC precision.',
-    url: 'https://acespacesindia.vercel.app',
+    url: SITE_URL,
     images: [
       {
         url: '/assets/hero-ace.png',
@@ -42,8 +46,40 @@ export default function HomePage() {
   const displayPhone = siteContent.studioContact?.whatsappDisplay || DEFAULT_WHATSAPP_DISPLAY;
   const whatsappUrl = generateWhatsAppUrl(whatsappNumber);
 
+  const homeFaqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: [
+      {
+        '@type': 'Question',
+        name: 'What does Ace Spaces supply and fabricate in Bengaluru, India?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Ace Spaces is an authorized DuPont™ Corian® partner in Bengaluru supplying 100% zero-silica solid surface sheets (3660mm × 760mm in 12mm and 19mm) and fabricating seamless kitchen countertops, integrated sinks, commercial washplanes, thermoformed reception desks, and custom architectural surfaces across India.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Are Ace Spaces solid surfaces zero-silica and food-safe?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. DuPont™ Corian® solid surfaces supplied by Ace Spaces contain 0.00% crystalline silica and are certified GREENGUARD Gold for ultra-low VOC emissions, NSF/ANSI 51 for direct food contact, and ASTM E84 Class 1 / Class A for fire safety.',
+        },
+      },
+      {
+        '@type': 'Question',
+        name: 'Can I configure custom vanities and basins in 3D and preview them in AR?',
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: 'Yes. Ace Spaces provides interactive 3D Product and Countertop Basin Configurators where architects and homeowners can customize dimensions, edge profiles, upstands, and Corian finishes, inspect them in 1:1 scale Augmented Reality on mobile, and request fabrication quotes.',
+        },
+      },
+    ],
+  };
+
   return (
     <main>
+      <JsonLd data={homeFaqJsonLd} />
       {/* Dynamic 5-Second Sliding Architectural Hero */}
       <HeroSlider />
 

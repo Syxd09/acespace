@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { applicationSectors, getApplicationSector } from '@/data/applications';
 import { materials as allMaterials } from '@/data/materials';
 import ApplicationMaterialGallery from '@/components/ApplicationMaterialGallery';
+import { SITE_URL } from '@/lib/siteConfig';
 
 interface PageProps {
   params: {
@@ -37,10 +38,10 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const sector = getApplicationSector(params.slug);
   if (!sector) return { title: 'Application Not Found — Ace Spaces' };
 
-  const canonicalUrl = `https://acespacesindia.vercel.app/applications/${sector.id}`;
+  const canonicalUrl = `${SITE_URL}/applications/${sector.id}`;
   const pageTitle = `${sector.title} Applications — Architectural Solid Surfaces`;
   const pageDesc = `${sector.heroDescription} Tailored DuPont™ Corian® solid surface installations, zero-joint hygiene, and 5-axis CNC fabrication in Bengaluru, India.`;
-  const imageUrl = sector.images?.[0]?.src || 'https://acespacesindia.vercel.app/assets/hero-ace.png';
+  const imageUrl = sector.images?.[0]?.src || `${SITE_URL}/assets/hero-ace.png`;
 
   return {
     title: pageTitle,
@@ -113,7 +114,7 @@ export default function ApplicationDetailPage({ params }: PageProps) {
     provider: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
+      url: SITE_URL,
     },
     areaServed: {
       '@type': 'Country',

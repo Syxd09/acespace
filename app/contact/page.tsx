@@ -6,6 +6,9 @@ import ContactConsultationPathways from '@/components/ContactConsultationPathway
 import JsonLd from '@/components/JsonLd';
 import { getSiteContent } from '@/data/contentStore';
 import { generateWhatsAppUrl, DEFAULT_WHATSAPP_NUMBER } from '@/lib/whatsapp';
+import { SITE_URL } from '@/lib/siteConfig';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Contact & Consultation - Studio Briefs, Samples & CAD Submission',
@@ -19,13 +22,13 @@ export const metadata: Metadata = {
     'Bengaluru architecture studio',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/contact',
+    canonical: `${SITE_URL}/contact`,
   },
   openGraph: {
     title: 'Contact & Material Consultation | Ace Spaces',
     description:
       'Consult with our architectural materials team in Bengaluru. Direct CAD submission, sample box orders, and project estimation.',
-    url: 'https://acespacesindia.vercel.app/contact',
+    url: `${SITE_URL}/contact`,
     images: [
       {
         url: '/assets/hero-ace.png',
@@ -48,7 +51,7 @@ const contactJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
   name: 'Contact Ace Spaces',
-  url: 'https://acespacesindia.vercel.app/contact',
+  url: `${SITE_URL}/contact`,
   mainEntity: {
     '@type': 'HomeAndConstructionBusiness',
     name: 'Ace Spaces & Coro Crafted Collective Studio Headquarters',

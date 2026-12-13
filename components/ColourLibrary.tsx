@@ -89,6 +89,29 @@ export default function ColourLibrary() {
     }
   }, [searchParams]);
 
+  // Listen for finish-card button clicks from MaterialFinishesRail & sync URL on mount
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const urlPat = new URLSearchParams(window.location.search).get('pattern')?.toLowerCase();
+      if (urlPat && ['all', 'solid', 'veined', 'particulate', 'translucent'].includes(urlPat)) {
+        setSelectedPattern(urlPat);
+      }
+    }
+
+    const handleSelectPatternEvent = (e: Event) => {
+      const customEvent = e as CustomEvent<{ pattern?: string }>;
+      const pat = customEvent.detail?.pattern?.toLowerCase();
+      if (pat && ['all', 'solid', 'veined', 'particulate', 'translucent'].includes(pat)) {
+        setSelectedPattern(pat);
+        setSelectedColorFamily('all');
+        setSearchQuery('');
+        setVisibleCount(PAGE_SIZE);
+      }
+    };
+    window.addEventListener('acespaces:select-pattern', handleSelectPatternEvent);
+    return () => window.removeEventListener('acespaces:select-pattern', handleSelectPatternEvent);
+  }, []);
+
   const colorFamilies = [
     { id: 'all', label: 'All Hues', color: '#1e211d' },
     { id: 'white', label: 'Whites & Chalk', color: '#f4f3ef' },

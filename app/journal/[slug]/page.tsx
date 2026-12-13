@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { journalArticles as defaultArticles, JournalArticle } from '@/data/journal';
 import { getSiteContent } from '@/data/contentStore';
 import JournalGallery from '@/components/JournalGallery';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,10 +29,10 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const article = articles.find((a) => a.slug === params.slug);
   if (!article) return { title: 'Essay Not Found — Ace Spaces Journal' };
 
-  const canonicalUrl = `https://acespacesindia.vercel.app/journal/${article.slug}`;
+  const canonicalUrl = `${SITE_URL}/journal/${article.slug}`;
   const pageTitle = `${article.title} — Architectural Journal`;
   const pageDesc = `${article.summary} Written by ${article.author}. Material science, zero-silica fabrication, and spatial essays.`;
-  const imageUrl = article.image || 'https://acespacesindia.vercel.app/assets/hero-ace.png';
+  const imageUrl = article.image || `${SITE_URL}/assets/hero-ace.png`;
 
   return {
     title: pageTitle,
@@ -82,7 +83,7 @@ export default function JournalArticlePage({ params }: { params: { slug: string 
   const otherArticles = articles.filter((a) => a.slug !== article.slug);
 
   const rawJournImg = article.image || '/assets/hero-ace.png';
-  const schemaJournImg = rawJournImg.startsWith('http') ? rawJournImg : `https://acespacesindia.vercel.app${rawJournImg.startsWith('/') ? '' : '/'}${rawJournImg}`;
+  const schemaJournImg = rawJournImg.startsWith('http') ? rawJournImg : `${SITE_URL}${rawJournImg.startsWith('/') ? '' : '/'}${rawJournImg}`;
 
   const articleSchema = {
     '@context': 'https://schema.org',
@@ -98,8 +99,8 @@ export default function JournalArticlePage({ params }: { params: { slug: string 
     publisher: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
-      logo: 'https://acespacesindia.vercel.app/logo/icon-logo-transparent.png',
+      url: SITE_URL,
+      logo: `${SITE_URL}/logo/icon-logo-transparent.png`,
     },
     articleSection: article.category,
   };

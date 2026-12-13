@@ -32,15 +32,27 @@ export async function GET(req: NextRequest) {
 
   // If a specific configuration ID or reference code is requested
   if (id) {
-    const config = getSavedConfigurationById(id);
-    if (!config) {
+    const record = getSavedConfigurationById(id);
+    if (!record) {
       return NextResponse.json(
         { success: false, error: 'Configuration not found.' },
         { status: 404, headers: noCacheHeaders }
       );
     }
+
+    // Only expose customer PII to authenticated admins; public AR links only need geometry & pricing
+    const isAdmin = verifyAdminRequest(req);
+    const safeRecord = isAdmin
+      ? record
+      : {
+          id: record.id,
+          createdAt: record.createdAt,
+          config: record.config,
+          pricing: record.pricing,
+        };
+
     return NextResponse.json(
-      { success: true, configuration: config },
+      { success: true, configuration: safeRecord },
       { status: 200, headers: noCacheHeaders }
     );
   }

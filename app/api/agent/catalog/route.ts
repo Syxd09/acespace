@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { materials } from '@/data/materials';
 import { productsData } from '@/data/products';
+import { SITE_URL } from '@/lib/siteConfig';
 
-export const dynamic = 'force-static';
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function GET(request: NextRequest) {
   const { searchParams } = new URL(request.url);
@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
       phone: '+91 97410 44776',
       whatsapp: '+91 97410 44776',
       email: 'studio@acespaces.in',
-      website: 'https://acespacesindia.vercel.app',
+      website: SITE_URL,
     },
     guarantees: {
       zeroSilica: '100% Zero Crystalline Silica (0.00% SiO2). Silicosis-safe.',
@@ -44,7 +44,7 @@ export async function GET(request: NextRequest) {
       description: m.description,
       fireRating: m.fireRating,
       applications: m.applications,
-      url: `https://acespacesindia.vercel.app/materials/${m.slug}`,
+      url: `${SITE_URL}/materials/${m.slug}`,
     }));
 
     if (wantsMarkdown) {

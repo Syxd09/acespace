@@ -362,10 +362,10 @@ export class Configurator3DEngine {
             float bSum = blending.x + blending.y + blending.z;
             blending = blending / max(bSum, 0.00001);
 
-            // Texture coordinates projected along local architectural axes (in meters)
-            vec2 uvX = vLocalPos.zy * uTextureScale;
-            vec2 uvY = vLocalPos.xz * uTextureScale;
-            vec2 uvZ = vLocalPos.xy * uTextureScale;
+            // Texture coordinates projected continuously across the full slab (single seamless flow)
+            vec2 uvX = vLocalPos.zy * uTextureScale + 0.5;
+            vec2 uvY = vLocalPos.xz * uTextureScale + 0.5;
+            vec2 uvZ = vLocalPos.xy * uTextureScale + 0.5;
 
             vec4 colX = texture2D(uTexture, uvX);
             vec4 colY = texture2D(uTexture, uvY);
@@ -587,8 +587,8 @@ export class Configurator3DEngine {
         gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, 1);
         gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, potCanvas);
         gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.MIRRORED_REPEAT);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.MIRRORED_REPEAT);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
       }
@@ -1185,7 +1185,7 @@ export class Configurator3DEngine {
         gl.bindTexture(gl.TEXTURE_2D, this.activeTexture);
         gl.uniform1i(uTexture, 0);
         gl.uniform1i(uHasTexture, 1);
-        gl.uniform1f(uTextureScale, 3.8); // Natural architectural scale
+        gl.uniform1f(uTextureScale, 0.38); // Continuous end-to-end slab flow (no brick tiling)
       } else {
         gl.uniform1i(uHasTexture, 0);
       }

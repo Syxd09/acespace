@@ -5,8 +5,9 @@ import { applicationSectors } from '@/data/applications';
 import { projects as defaultProjects } from '@/data/projects';
 import { journalArticles as defaultArticles } from '@/data/journal';
 import { getSiteContent } from '@/data/contentStore';
+import { SITE_URL } from '@/lib/siteConfig';
 
-const BASE_URL = 'https://acespacesindia.vercel.app';
+const BASE_URL = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

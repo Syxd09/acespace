@@ -1,10 +1,14 @@
 import React from 'react';
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const metadata: Metadata = {
   title: 'Terms of Architectural Specification | Ace Spaces',
   description: 'Terms of architectural specification, material supply tolerances, and 10-year renewable guarantee for Ace Spaces solid surfaces.',
+  alternates: {
+    canonical: `${SITE_URL}/terms`,
+  },
 };
 
 export default function TermsPage() {

@@ -6,6 +6,7 @@ import type { Metadata } from 'next';
 import { Project } from '@/data/projects';
 import { getSiteContent } from '@/data/contentStore';
 import { defaultProjectsList } from '@/data/contentTypes';
+import { SITE_URL } from '@/lib/siteConfig';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,12 +27,12 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   const project = projects.find((p) => p.slug === params.slug);
   if (!project) return { title: 'Project Not Found — Ace Spaces' };
 
-  const canonicalUrl = `https://acespacesindia.vercel.app/projects/${project.slug}`;
+  const canonicalUrl = `${SITE_URL}/projects/${project.slug}`;
   const materialName = project.materialUsed || 'DuPont Corian Solid Surface';
   const categoryName = project.category || 'Architectural';
   const pageTitle = `${project.title} (${project.location}, ${project.year}) — Architectural Case Study`;
   const pageDesc = `${project.description} Custom architectural fabrication using ${materialName} in ${project.location}.`;
-  const imageUrl = project.image || 'https://acespacesindia.vercel.app/assets/hero-ace.png';
+  const imageUrl = project.image || `${SITE_URL}/assets/hero-ace.png`;
 
   return {
     title: pageTitle,
@@ -80,7 +81,7 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
   const otherProjects = projects.filter((p) => p.slug !== project.slug);
 
   const rawProjImg = project.image || '/assets/hero-ace.png';
-  const schemaProjImg = rawProjImg.startsWith('http') ? rawProjImg : `https://acespacesindia.vercel.app${rawProjImg.startsWith('/') ? '' : '/'}${rawProjImg}`;
+  const schemaProjImg = rawProjImg.startsWith('http') ? rawProjImg : `${SITE_URL}${rawProjImg.startsWith('/') ? '' : '/'}${rawProjImg}`;
 
   const projectSchema = {
     '@context': 'https://schema.org',
@@ -97,7 +98,7 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
     creator: {
       '@type': 'Organization',
       name: 'Ace Spaces Private Limited',
-      url: 'https://acespacesindia.vercel.app',
+      url: SITE_URL,
     },
     genre: project.category,
     material: project.materialUsed || 'Solid Surface',

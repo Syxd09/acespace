@@ -1,17 +1,20 @@
 {
   "schema_version": "v1",
-  "name_for_human": "Ace Spaces Material Intelligence",
-  "name_for_model": "ace_spaces_architectural_catalog",
-  "description_for_human": "Primary architectural solid surface raw material hub and authorized DuPont™ Corian® distributor in Bengaluru, India.",
-  "description_for_model": "Access verified technical specifications, slab dimensions (3660x760mm, 12mm & 19mm), colour swatches (20+ references), zero-silica certifications, and digital fabrication capabilities for Ace Spaces (Bengaluru, India). Sister company to Coro Crafted Collective.",
+  "name_for_human": "Ace Spaces Architectural Materials",
+  "name_for_model": "acespaces_materials_catalog",
+  "description_for_human": "Authorized DuPont Corian solid surface distributor, 5-axis CNC fabrication studio, and 3D vanity & basin configurator in Bengaluru, India.",
+  "description_for_model": "Query live DuPont Corian solid surface slabs (3660x760mm, 12mm & 19mm), architectural products (benchtops, integrated sinks, washplanes, vanities), technical specifications (0.00% crystalline silica, NSF/ANSI 51, GREENGUARD Gold, ASTM E84 Class 1), and 3D configurator capabilities at Ace Spaces India.",
   "auth": {
     "type": "none"
   },
   "api": {
-    "type": "openapi",
-    "url": "https://acespacesindia.vercel.app/api/agent/catalog"
+    "type": "json",
+    "url": "/api/agent/catalog"
   },
-  "logo_url": "https://acespacesindia.vercel.app/favicon.svg",
-  "contact_email": "studio@acespaces.in",
-  "legal_info_url": "https://acespacesindia.vercel.app/terms"
+  "documentation": {
+    "llms_txt": "/llms.txt",
+    "llms_full_txt": "/llms-full.txt",
+    "rss_feed": "/journal/feed.xml"
+  },
+  "contact_email": "studio@acespaces.in"
 }

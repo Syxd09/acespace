@@ -2,6 +2,7 @@ import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import dynamic from 'next/dynamic';
 import JsonLd from '@/components/JsonLd';
+import { SITE_URL } from '@/lib/siteConfig';
 
 const ProductConfigurator = dynamic(
   () => import('@/components/configurator/ProductConfigurator'),
@@ -31,13 +32,13 @@ export const metadata: Metadata = {
     'seamless solid surface Bengaluru',
   ],
   alternates: {
-    canonical: 'https://acespacesindia.vercel.app/configurator',
+    canonical: `${SITE_URL}/configurator`,
   },
   openGraph: {
     title: 'Interactive 3D Product Configurator | Ace Spaces India',
     description:
       'Configure millimetric dimensions, seamless coved basins, apron drops, and authentic DuPont™ Corian® materials with real-time 3D rendering.',
-    url: 'https://acespacesindia.vercel.app/configurator',
+    url: `${SITE_URL}/configurator`,
     images: [
       {
         url: '/images/images/app_residential_artista_mist_1.jpg',
@@ -61,12 +62,12 @@ const configuratorJsonLd = {
   provider: {
     '@type': 'Organization',
     name: 'Ace Spaces India',
-    url: 'https://acespacesindia.vercel.app',
+    url: SITE_URL,
   },
 };
 
 interface ConfiguratorPageProps {
-  searchParams?: { preset?: string; material?: string; id?: string; launchAr?: string };
+  searchParams?: { preset?: string; p?: string; material?: string; id?: string; launchAr?: string };
 }
 
 export default function ConfiguratorPage({ searchParams }: ConfiguratorPageProps) {
@@ -86,7 +87,7 @@ export default function ConfiguratorPage({ searchParams }: ConfiguratorPageProps
         }
       >
         <ProductConfigurator
-          initialPresetId={params.preset || 'single-basin-vanity'}
+          initialPresetId={params.preset || params.p || 'single-basin-vanity'}
           initialMaterialSlug={params.material}
           initialConfigId={params.id}
           autoLaunchAr={params.launchAr === 'true'}
