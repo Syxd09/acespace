@@ -123,7 +123,7 @@ export default function MaterialGrid() {
               fontSize: '10px',
               fontFamily: 'Urbanist, sans-serif',
               textTransform: 'uppercase',
-              fontWeight: 600,
+              fontWeight: 500,
               letterSpacing: '0.06em',
               cursor: 'pointer',
               transition: 'all 0.25s ease',
@@ -227,7 +227,7 @@ export default function MaterialGrid() {
                 </span>
                 <div style={{ width: '80px', height: '1px', background: 'var(--line, rgba(30, 33, 29, 0.14))' }} />
               </div>
-              <h3 style={{ fontSize: 'clamp(24px, 3.2vw, 38px)', lineHeight: 1.12, margin: 0, fontWeight: 500 }} suppressHydrationWarning>
+              <h3 style={{ fontSize: 'clamp(24px, 3.2vw, 38px)', lineHeight: 1.12, margin: 0, fontWeight: 400 }} suppressHydrationWarning>
                 Featured Corian® slabs.
                 <br />
                 <i style={{ fontFamily: 'var(--serif, serif)', fontStyle: 'italic', fontWeight: 400 }}>Veined, textured &amp; solid finishes.</i>

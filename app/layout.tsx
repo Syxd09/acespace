@@ -261,6 +261,12 @@ export default function RootLayout({
         <meta name="geo.placename" content="Bengaluru" />
         <meta name="geo.position" content="12.9716;77.6412" />
         <meta name="ICBM" content="12.9716, 77.6412" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Epilogue:wght@300;400;500;600&family=Manrope:wght@400;500;600;700&family=Oswald:wght@200;300;400;500;600&family=Urbanist:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         {/* Agentic Browsing & AI Crawler Specification */}
         <link
           rel="alternate"
